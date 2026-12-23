@@ -259,6 +259,8 @@ came back empty.
   now refuse a page that is older than its sources. For pictures look at the time of the file, or delete it first.
 - **Errors that show a page of program text.** "Cannot read properties of undefined" in line 1990 of a page that nobody has written costs an hour.
   The tools translate such lines into file and line of the source and name the wrong word.
+- **Generated files compared with their line ends.** The licence list was "up to date" here and "out of date" in every fresh clone, because Git
+  stores other line ends. Compare without them, and test from a clone, not from your own folder.
 - **`node --check` on one source file** fails by design for the player: its last brace closes a block opened in the page head.
 
 ## 14. Testing that lies
