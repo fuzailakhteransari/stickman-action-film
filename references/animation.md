@@ -22,8 +22,9 @@ before hands, keeps planted feet on the road, bends arms and legs so that contac
 and recoil. The result is baked at 120 poses per second when the page loads (1 to 2 seconds for 90 seconds of film) and is a pure
 function of film time: pausing, seeking and exporting always give the same picture.
 
-- Units: a fighter is about 175 units tall (`S` = 1). ZERO has `S` 1, VOID 1.12. Change size, build and blade in `engine/22_moves.js`,
-  colours with `PAINT` (`film/05_facts.js`).
+- Units: a fighter is about 175 units tall (`S` = 1). ZERO has `S` 1, VOID 1.12. `SIZE` and `PAINT` in
+  `film/05_facts.js` change height, thickness and colour of both, `engine/22_moves.js` the blades. .88 against 1.34 is a
+  small one against a giant. Decide it before the choreography: distances depend on it.
 - World: `x` right, `y` height (in keys: positive up), `z` depth (positive away from the viewer). The road is y = 0.
 - `yaw` 0 looks right, 180 looks left, 90 looks at the viewer, 270 away.
 - Side **A is the right hand side of the body, B the left**. ZERO leads with B, VOID with A (southpaw), so they face each other with open

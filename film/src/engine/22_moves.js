@@ -1,10 +1,11 @@
 /* =====================================================================
    3b. MOVES — the cast of two, strides, and the registry of hits
-   Everything a choreography is written with: k() keys come from 20_rig.js, poses from 30_poses.js. A film can change size
-   and build of the two fighters here, and their colours with PAINT in 05_facts.js.
+   Everything a choreography is written with: k() keys come from 20_rig.js, poses from 30_poses.js. Colour and size of
+   the two are said by the film: PAINT and SIZE in 05_facts.js. The length of their blades stands here.
    ===================================================================== */
-const ZERO = new Char('ZERO', { S: 1, wd: 1, blade: 122, clock: HCLK });
-const VOID = new Char('VOID', { S: 1.12, wd: 1.14, blade: 92, clock: WCLK });
+const STATURE = { z: [1, 1], v: [1.12, 1.14], ...(typeof SIZE === 'object' ? SIZE : {}) }; // height and thickness, a film says SIZE in 05_facts.js
+const ZERO = new Char('ZERO', { S: STATURE.z[0], wd: STATURE.z[1], blade: 122, clock: HCLK });
+const VOID = new Char('VOID', { S: STATURE.v[0], wd: STATURE.v[1], blade: 92, clock: WCLK });
 ZERO.foe = VOID; VOID.foe = ZERO;
 
 /* one sprint: feet strike the road, the body travels over them, then a long flight */

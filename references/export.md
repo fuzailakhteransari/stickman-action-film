@@ -18,7 +18,7 @@ node tools/render.mjs wide               YouTube: 2560 x 1440
 node tools/flash.mjs                      flash test of all finished videos
 ```
 
-Files land in `out/video/`. Parts of the film: `--from 65 --to 74.9`. Quick look: `--size 720 --crf 26 --preset veryfast` with `--from --to`.
+Files land in `out/video/`; a name given with `--out` is taken from the folder you are in. Parts of the film: `--from 65 --to 74.9`. Quick look: `--size 720 --crf 26 --preset veryfast` with `--from --to`.
 Only the picture: `--no-sound`.
 
 Rendering takes longer than the film lasts. On the PC from 2017: 9 minutes for the 90 s tall video with phone copy, 10 minutes for the wide one

@@ -91,7 +91,7 @@ const CLONES = [1, 2, 3, 4, 5].map((n, i) => ({ n, i, ph: n * Math.PI / 3, t: 52
 const clonePos = c => [Math.cos(c.ph) * c.R, 0, Math.sin(c.ph) * c.R];
 /* the shadows are performers too: they sprint round the crater rim, skid in facing ZERO, load and fire */
 const cloneSt = {}; for (const c of CLONES) {
-  const h = c.clk = { at: t => t }, w = new Char('SHADE' + c.n, { S: 1.12, wd: 1.14, blade: 92, clock: h }), N = 900; w.buf = new Float32Array((N + 2) * JF); w.aux = new Float32Array((N + 2) * 4); w.lookAt = () => [0, -70, 0]; w.breath = () => 1.4;
+  const h = c.clk = { at: t => t }, w = new Char('SHADE' + c.n, { S: VOID.S, wd: VOID.wd, blade: 92, clock: h }), N = 900; w.buf = new Float32Array((N + 2) * JF); w.aux = new Float32Array((N + 2) * 4); w.lookAt = () => [0, -70, 0]; w.breath = () => 1.4;
   const t0 = c.t - 52, sg = c.n <= 3 ? 1 : -1, ang = sg > 0 ? c.ph : TAU - c.ph, at = f => { const a = sg * ang * f; return { x: Math.cos(a) * c.R, z: Math.sin(a) * c.R, yaw: -(a + sg * HPI) / RAD }; }, face = 180 - (sg * ang) / RAD, q = at(1), fc = Math.round((at(1).yaw - face) / 360) * 360 + face;
   w.k(0, 'vdashO', { ...at(0), y: 96 }).k(t0, 'vdashO', { ...at(0), y: 96 }).k(t0 + .14, 'vrunAf', { ...at(.36), y: 110 }).k(t0 + .28, '~vrunAf', { ...at(.74), y: 110 }).k(t0 + .42, 'vlow', { x: q.x, z: q.z, yaw: fc, sk: 1 }).k(t0 + .62, 'vlow', { x: q.x * 1.05, z: q.z * 1.05, sk: 1 }).k(t0 + .95, 'vpushW', { x: q.x, z: q.z, step: 'AB' }).k(5.72, 'vpushW').k(5.9, ['vpushW', { h: 74 }]).k(6.0, 'vpush', { x: q.x * .97, z: q.z * .97, hit: 1 }).k(6.52, 'vpush').k(6.66, 'vshield', { sk: 1 }).k(7.2, 'vshield');
   w.build(); w.bake({ R: null }, false, N); c.p = w; cloneSt[c.n] = w.sample(5).J;

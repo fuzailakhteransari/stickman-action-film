@@ -80,8 +80,9 @@ Exact numbers with strength and place on screen: `film/data/events.json`. Shot n
 | --- | --- |
 | Other title, end lines, names | `film.json` (page title, description, file names) **and** `src/film/76_inserts.js` (lettering in the picture, drawn stroke by stroke: `HOOK.title`, `HOOK.card`, `HOOK.poster`). The names ZERO and VOID never appear in the picture |
 | Other colours of the fighters | `PAINT` in `src/film/05_facts.js`, one colour each. Cloth, lightning, beam, title, impact frames, the light on the city and the grade follow. The moon and the sky stay red: a warm hero (orange, gold) stands out less, then cool the sky with `GRADE` in `42_stage.js` |
-| Other build, size, blade, headband, cape | `src/engine/22_moves.js` (`ZERO`, `VOID`), `50_figure.js` (drawing) |
-| A shorter cut, one scene as a clip | `node tools/render.mjs tall --from 65 --to 74.9 --out godspeed.mp4` |
+| Other size and build | `SIZE` in `src/film/05_facts.js`: height and thickness of each. Then `node tools/check.mjs body`: blows that fall short need another distance |
+| Other blade, headband, cape | `src/engine/22_moves.js` (length of the blades), `50_figure.js` (drawing) |
+| A shorter cut, one scene as a clip | `node tools/render.mjs tall --from 65 --to 74.9 --out out/video/godspeed.mp4` |
 | Another blow, another order | `32_fight.js`, then `62_moments.js`, `72_shots.js`, `92_cues.js` for the same seconds, then `tools/events.mjs` |
 | Other music, quieter music | `references/score.md`; volume of all music: `lane('music', ...)` in `92_cues.js` |
 | Other sounds | `92_cues.js`, `references/sound.md` |

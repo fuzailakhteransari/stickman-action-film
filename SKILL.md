@@ -61,7 +61,7 @@ Every step ends with looking at pictures. Tools print sheets as PNG: open and re
 
 | Step | File in `src/film` | Guide | Look with |
 | --- | --- | --- | --- |
-| 1 Story, beats, length | `05_facts.js` | `film.md` | |
+| 1 Story, beats, length, sizes | `05_facts.js` | `film.md` | |
 | 2 Choreography as bare black figures | `32_fight.js`, `34_state.js` | `animation.md` | `poses.mjs --strip a:b:.04`, `check.mjs body` |
 | 3 Camera and cuts | `72_shots.js` | `camera.md` | `frames.mjs --shots` |
 | 4 Place, weather, damage, colour | `42_stage.js`, `PAINT` in `05_facts.js` | `effects.md`, `camera.md` | `frames.mjs` |

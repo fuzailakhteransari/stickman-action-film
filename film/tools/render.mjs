@@ -3,7 +3,7 @@
 //   node tools/render.mjs tall            9:16, 1080 x 1920, 60 fps  (Instagram, TikTok, Shorts), framed for the tall picture, not cropped
 //   node tools/render.mjs tall --phone    also a copy under 30 MB at 30 fps, small enough to send to a phone
 // options: --size 1080|1440|2160 short side   --from 10 --to 20   --jobs 2 browsers at a time   --crf 18   --preset medium
-//          --out file.mp4   --no-sound   --fresh forget finished segments   --max-mb 29 for --phone
+//          --out file.mp4 (from the folder you are in; default out/video/)   --no-sound   --fresh forget finished segments   --max-mb 29 for --phone
 // Every frame is drawn at exactly i / 60 s and sent to ffmpeg, however long it takes: a screen recording would drop frames.
 // The film is rendered in segments that start at a cut. A finished segment is kept, so after a crash the same command continues.
 import fs from 'node:fs'; import path from 'node:path'; import { openFilm, PAGE } from './lib/open.mjs'; import { args, OUT, film } from './lib/project.mjs'; import { need, pipe, run, pool, loudness } from './lib/run.mjs'; import { renderSound } from './lib/soundtrack.mjs';

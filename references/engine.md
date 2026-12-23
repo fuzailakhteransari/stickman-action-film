@@ -28,7 +28,7 @@ film/
     40_world.js        city, road, craters, walls    91_desk.js      cue(), blow(), duck(), lane()
                                                      99_player.js    clock, controls, resolution, recovery
   src/film/            this film. Same numbers, so every file lands in the right place between the engine files
-    05_facts.js        length, chapters              62_moments.js   light, dust, debris by the second
+    05_facts.js        length, colours, sizes        62_moments.js   light, dust, debris by the second
     32_fight.js        choreography and hits         72_shots.js     camera list
     34_state.js        eyes, power, who is visible   76_inserts.js   close-ups, title, end card, poster
     42_stage.js        damage, weather, colour       78_tall.js      directions for 9:16

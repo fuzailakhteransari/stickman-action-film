@@ -68,7 +68,7 @@ The guides in [`references/`](references) explain every step for people too.
 
 ## What is inside
 
-| | |
+| Part | What it does |
 | --- | --- |
 | **Figures** | articulated 3D skeleton with weight, wind-up, follow-through, recoil; 241 poses; contacts that really touch |
 | **Camera** | 105 shots, lenses, orbit, whip pans, impact frames, focus, motion blur of the scenery only |
@@ -89,7 +89,7 @@ The pose library: [`docs/poses.png`](docs/poses.png)
 
 - The film contains **flashing lights**. It stays within the limit of three flashes per second; `tools/flash.mjs` measures your own version.
 - It runs with 60 frames per second on a 2017 PC with Intel HD 630 graphics. Rendering the videos takes longer than watching them.
-- Tested on Windows 10 with Chrome. The tools are written for macOS and Linux as well, but have not been run there yet. Reports are welcome.
+- Tested on Windows 10 with Chrome and Edge. The tools are written for macOS and Linux as well, but have not been run there yet. Reports are welcome.
 - Claude cannot hear, and sees stills only. Watch your film once at full speed with sound before you post it.
 
 ## Licences and credit
