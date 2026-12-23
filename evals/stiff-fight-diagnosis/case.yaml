@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: stiff-fight-diagnosis
+expected_outcome: |
+  A diagnosis that names the reasons in order of weight (no wind-up, constant speed, no weight or hip rotation, no reaction and recoil,
+  no hit stop, synthesized beep), and a changed fight.html that is still the user's own small file, with wind-up, fast strike,
+  hold, reaction and recoil. No extra particles or glow as a cure.
+context:
+  scaffold_script: place-files.sh

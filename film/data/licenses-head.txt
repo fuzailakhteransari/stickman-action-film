@@ -1,0 +1,101 @@
+{{title}} - SOUND CREDITS AND LICENSES
+============================================
+
+Checked 23 December 2026. Every license below was read on the source page or in the data published with the recording.
+All sounds are stored next to the page in assets/audio. Nothing is loaded from other websites while the film plays.
+
+
+1. WHAT YOU HAVE TO DO WHEN YOU POST THE FILM
+---------------------------------------------
+{{#credits}}Give these credits. Paste them into the description of the video or next to the page:
+{{/credits}}{{^credits}}Nothing: no recording here asks for a credit.
+{{/credits}}{{#choir}}
+    Choir voices: VocalSet by Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo,
+    https://doi.org/10.5281/zenodo.1193957, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
+    re-pitched, layered and mixed.
+{{/choir}}{{required}}
+{{#onlyfree}}Every other recording is CC0 1.0: no credit needed, commercial and monetized use allowed.
+{{/onlyfree}}{{^onlyfree}}The other recordings are CC0 1.0 (no credit needed, commercial and monetized use allowed) or your own or licensed to you, see part 4.
+{{/onlyfree}}No file here has a non-commercial or no-derivatives license.
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+
+2. OVERVIEW
+-----------
+{{#score}}music/     5 files     original score written for this film, see part 3
+{{/score}}{{#own}}music added: {{mine}}, see part 4
+{{/own}}all other  {{files}} files   sound effects and ambience cut from {{recordings}} recordings, see part 4
+{{origins}}
+Changes made to the recordings: trimmed, cleaned, filtered, faded, levelled, some pitched, some layered, some looped.
+
+The Freesound clips were taken from the FSD50K data set by E. Fonseca, X. Favory, J. Pons, F. Font and X. Serra
+(https://doi.org/10.5281/zenodo.4060432), which lists the license of every clip. The data set as a collection is CC BY 4.0
+and is named here for that reason; its labels and texts are not included. Two of the recordings listed with a Freesound
+address were taken from the Sonic Pi sample set (https://github.com/sonic-pi-net/sonic-pi), which publishes them as CC0 1.0.
+
+Generated sound, not recordings: {{#score}}the synthesizer part of the score (score_synth.mp3), {{/score}}the reverberation, and simple
+stand-ins that play only when a file cannot be loaded.
+
+{{#score}}
+3. SCORE
+--------
+Composed for this film. No existing melody, recording or loop was used.
+Files: music/score_choir.mp3, music/score_drums.mp3, music/score_low.mp3, music/score_orchestra.mp3, music/score_synth.mp3
+
+Voices
+    Title        VocalSet: A Singing Voice Dataset
+    Creators     Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo (Northwestern University)
+    Source       https://doi.org/10.5281/zenodo.1193957
+    License      Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+    Attribution  REQUIRED, text in part 1
+    Used in      music/score_choir.mp3
+    Changes      long notes re-pitched, layered into a choir, mixed with reverberation
+
+Instruments
+    Title        VSCO 2 Community Edition
+    Creator      Versilian Studios LLC
+    Source       https://github.com/sgossner/VSCO-2-CE
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+    Used         bass drums, cello section, clash cymbals, contrabass, French horn, giant drum, gongs, metal
+                 percussion, short strings, snare drums, solo violin, tenor drums, trombones, trumpet, tuba, viola
+                 section, violin section (409 recordings)
+
+    Title        Versilian Community Sample Library (VCSL)
+    Creator      Versilian Studios LLC
+    Source       https://github.com/sgossner/VCSL
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+    Used         anvil, bass drum, bowed vibraphone, brake drum, gongs, pipe organ, slapstick, snare drums, Steinway
+                 grand piano, suspended cymbals, timpani, toms, tubular bells, wine glasses (72 recordings)
+
+    Title        War Tuba
+    Creator      Karoryfer Samples
+    Source       https://github.com/sfzinstruments/karoryfer.war-tuba
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+    Used         tuba (48 recordings)
+
+    Title        ambi_glass_hum (Sonic Pi sample set, https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples)
+    Creator      kaligari
+    Source       https://freesound.org/people/kaligari/sounds/35391/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+    Title        ambi_haunted_hum (Sonic Pi sample set, https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples)
+    Creator      kaligari
+    Source       https://freesound.org/people/kaligari/sounds/35392/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+    Title        drum_heavy_kick (Sonic Pi sample set, https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples)
+    Creator      Zajo
+    Source       https://freesound.org/people/Zajo/sounds/4832/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+{{/score}}
+4. SOUND EFFECTS AND AMBIENCE, FILE BY FILE
+-------------------------------------------
+A file with several titles is layered from several recordings.
+

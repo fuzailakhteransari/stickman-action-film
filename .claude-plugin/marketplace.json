@@ -1,0 +1,17 @@
+{
+  "name": "stickman-action-film",
+  "owner": { "name": "fuzailakhteransari" },
+  "description": "One skill: cinematic stickman action films, drawn live in the browser and exported as video.",
+  "plugins": [
+    {
+      "name": "stickman-action-film",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Make a cinematic stickman action film with Claude: complete 90-second film project with engine, 241 poses, 265 recorded sound effects, score, 9:16 version, video export, checks, a 12-second starter fight and all lessons learned.",
+      "author": { "name": "fuzailakhteransari" },
+      "homepage": "https://github.com/fuzailakhteransari/stickman-action-film",
+      "license": "MIT",
+      "keywords": ["stickman", "animation", "fight scene", "canvas", "video export", "shorts", "reels"]
+    }
+  ]
+}

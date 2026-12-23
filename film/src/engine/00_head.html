@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>/*TITLE*/</title>
+<meta name="description" content="/*ABOUT*/">
+<meta name="claude:search" content="/*ABOUT*/">
+<style>
+:root { color-scheme: dark; --cy: #48c6ff; --ink: #e9f3ff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font: 15px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+#stage { position: fixed; inset: 0; background: #000; display: grid; place-items: center; user-select: none; -webkit-user-select: none; }
+#stage.idle { cursor: none; }
+#screen { display: block; width: min(100vw, 177.7778vh); aspect-ratio: 16 / 9; background: #000; }
+@supports (height: 100dvh) { #screen { width: min(100vw, 177.7778dvh); } }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cy); outline-offset: 2px; }
+#intro { --hf: min(100vh, 56.25vw); position: absolute; inset: 0; transition: opacity .5s, visibility .5s; }
+#intro.off { opacity: 0; visibility: hidden; pointer-events: none; }
+#start { position: absolute; inset: 0; width: 100%; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#start .row { position: absolute; left: 50%; top: calc(50% + var(--hf) * .386); transform: translateX(-50%); display: flex; align-items: center; gap: 16px; white-space: nowrap; text-align: left; }
+#start .disc { flex: none; width: clamp(40px, calc(var(--hf) * .1), 84px); aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(200, 236, 255, .85); background: rgba(8, 20, 40, .55); display: grid; place-items: center; transition: background .2s, transform .2s; }
+#start:hover .disc { background: rgba(40, 140, 220, .55); transform: scale(1.05); }
+#start .disc svg { width: 40%; fill: #fff; margin-left: 8%; }
+#start.busy { cursor: progress; }
+#start.busy .disc { border-color: rgba(200, 236, 255, .18); border-top-color: #dff4ff; animation: spin 1s linear infinite; }
+#start.busy .disc svg { opacity: 0; }
+@keyframes spin { to { transform: rotate(1turn); } }
+/* ?format=tall: the 9:16 version of the same film */
+.tall #screen { width: min(100vw, 56.25vh); aspect-ratio: 9 / 16; }
+@supports (height: 100dvh) { .tall #screen { width: min(100vw, 56.25dvh); } }
+.tall #intro { --hf: min(100vh, 177.7778vw); }
+.tall #bar { bottom: 10px; }
+#start small { font-size: clamp(13px, calc(var(--hf) * .019), 18px); line-height: 1.45; color: #c3d2e4; }
+#bar { position: absolute; left: 50%; bottom: max(10px, calc((100vh - min(100vw * .5625, 100vh)) / 2 + 10px)); transform: translateX(-50%); width: min(1100px, calc(100vw - 24px)); display: flex; align-items: center; gap: 4px; padding: 5px 10px; background: rgba(6, 9, 16, .78); border-radius: 10px; transition: opacity .3s, visibility .3s; }
+#bar.off { opacity: 0; visibility: hidden; pointer-events: none; }
+#bar button { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+#bar button:hover { background: rgba(110, 190, 255, .18); }
+#bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#bar svg .f { fill: currentColor; }
+#time { flex: none; min-width: 88px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+#seekwrap { position: relative; flex: 1; min-width: 60px; height: 40px; display: grid; align-items: center; }
+#seek { width: 100%; height: 40px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+#seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--cy) var(--p, 0%), rgba(255, 255, 255, .24) var(--p, 0%)); }
+#seek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--cy) var(--p, 0%), rgba(255, 255, 255, .24) var(--p, 0%)); }
+#seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; border: 0; }
+#seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
+#ticks i { position: absolute; top: 12px; width: 2px; height: 16px; margin-left: -1px; background: rgba(6, 9, 16, .95); pointer-events: none; }
+#tip { position: absolute; bottom: 40px; transform: translateX(-50%); padding: 3px 9px; font-size: 13px; white-space: nowrap; background: rgba(6, 9, 16, .92); border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+#seekwrap:hover #tip { opacity: 1; }
+#speed { height: 36px; padding: 0 4px; border-radius: 8px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; flex: none; cursor: pointer; }
+#speed option { background: #0b111c; }
+#mix { position: absolute; right: 8px; bottom: calc(100% + 8px); width: min(300px, calc(100vw - 40px)); padding: 12px 14px; background: rgba(6, 9, 16, .92); border-radius: 10px; }
+#mix[hidden] { display: none; }
+#mix label { display: grid; grid-template-columns: 98px 1fr 30px; align-items: center; gap: 10px; height: 34px; font-size: 14px; }
+#mix input { width: 100%; height: 34px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+#mix input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--cy) var(--p, 100%), rgba(255, 255, 255, .24) var(--p, 100%)); }
+#mix input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--cy) var(--p, 100%), rgba(255, 255, 255, .24) var(--p, 100%)); }
+#mix input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; border: 0; }
+#mix input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
+#mix output { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; color: #c3d2e4; }
+#mix p { margin: 6px 0 0; font-size: 13px; color: #ffc9b8; }
+#mix p.credit { margin-top: 8px; font-size: 12px; line-height: 1.45; color: #9fb0c6; }
+@media (max-width: 560px) { #bar { gap: 0; padding: 4px 6px; } #time { min-width: 44px; } #time span { display: none; } #bar button { width: 34px; } #start { margin-top: 30vw; } }
+@media (prefers-reduced-motion: reduce) { #intro, #bar, #start .disc { transition: none; } }
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="screen" width="1280" height="720" aria-label="/*TITLE*/, an animated fight film"></canvas>
+  <div id="intro"><button id="start" type="button" class="busy"><span class="row"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></span><small id="note">Preparing the film…</small></span></button></div>
+  <div id="bar" class="off" role="group" aria-label="Playback controls">
+    <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path class="f" d="M7 4l13 8-13 8z"/></svg></button>
+    <button id="restart" type="button" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3v5h5"/></svg></button>
+    <div id="time">0:00<span> / /*LENGTH*/</span></div>
+    <div id="seekwrap"><div id="ticks"></div><input id="seek" type="range" min="0" max="/*DUR*/" step="0.01" value="0" aria-label="Timeline"><div id="tip"></div></div>
+    <select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    <button id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24"><path class="f" d="M4 9h4l5-4v14l-5-4H4z"/><path id="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <button id="levels" type="button" aria-label="Volume of music, effects and ambience" aria-expanded="false" aria-controls="mix"><svg viewBox="0 0 24 24"><path d="M6 4v5M6 15v5M12 4v9M12 19v1M18 4v2M18 12v8"/><circle cx="6" cy="12" r="2.6"/><circle cx="12" cy="16" r="2.6"/><circle cx="18" cy="9" r="2.6"/></svg></button>
+    <button id="full" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div id="mix" role="group" aria-label="Volume" hidden>
+      <label>Music<input id="vol-music" type="range" min="0" max="100" value="100"><output>100</output></label>
+      <label>Sound effects<input id="vol-sfx" type="range" min="0" max="100" value="100"><output>100</output></label>
+      <label>Ambience<input id="vol-amb" type="range" min="0" max="100" value="100"><output>100</output></label>
+      <p id="lost" hidden></p>
+      <p class="credit">/*CREDIT*/</p>
+    </div>
+  </div>
+</main>
+<script>
+/* the page paints its title first; the film is prepared right after that */
+const film = () => {
+'use strict';

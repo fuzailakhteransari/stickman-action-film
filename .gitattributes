@@ -1,0 +1,7 @@
+# the same line ends on every system: the build and the licence check compare texts
+* text=auto eol=lf
+*.wav binary
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.gif binary

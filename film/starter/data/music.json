@@ -1,0 +1,7 @@
+{
+  "drums": {"file": "music/score_drums.mp3", "start": -10.4, "seconds": 85.819},
+  "low": {"file": "music/score_low.mp3", "start": -13.7, "seconds": 88.263},
+  "orchestra": {"file": "music/score_orchestra.mp3", "start": -12.0, "seconds": 88.6},
+  "choir": {"file": "music/score_choir.mp3", "start": -7.6, "seconds": 84.2},
+  "synth": {"file": "music/score_synth.mp3", "start": -13.6, "seconds": 90.2}
+}

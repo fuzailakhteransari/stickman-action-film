@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>fight</title>
+<style>body { margin: 0; background: #223; } canvas { display: block; margin: 40px auto; background: #334; }</style>
+<canvas id="c" width="800" height="400"></canvas>
+<script>
+const ctx = document.getElementById('c').getContext('2d'); let t = 0, audio = null;
+function man(x, dir, arm, colour) {
+  ctx.strokeStyle = colour; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(x, 180, 18, 0, 7); ctx.stroke();                                   // head
+  ctx.beginPath(); ctx.moveTo(x, 200); ctx.lineTo(x, 280); ctx.stroke();                      // body
+  ctx.beginPath(); ctx.moveTo(x, 280); ctx.lineTo(x - 20, 340); ctx.moveTo(x, 280); ctx.lineTo(x + 20, 340); ctx.stroke(); // legs
+  ctx.beginPath(); ctx.moveTo(x, 220); ctx.lineTo(x + dir * (30 + arm * 60), 220); ctx.stroke(); // punching arm
+}
+function beep() { if (!audio) return; const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 220; g.gain.value = .2; o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + .1); }
+onclick = () => { audio = new AudioContext(); };
+function frame() {
+  t += 1 / 60; const k = t % 2, arm = k < .5 ? k * 2 : k < 1 ? 2 - k * 2 : 0;                  // out in half a second, back in half a second
+  if (Math.abs(k - .5) < .009) beep();
+  ctx.clearRect(0, 0, 800, 400); man(340, 1, arm, '#4cf'); man(450, -1, 0, '#f45');
+  requestAnimationFrame(frame);
+}
+frame();
+</script>

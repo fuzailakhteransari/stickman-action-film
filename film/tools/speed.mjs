@@ -1,0 +1,18 @@
+// node tools/speed.mjs [0-90] [--tall] [--size 1280x720]     plays the film for real and measures how smooth it is on this computer.
+// Close everything else first: another program using the graphics card makes the film look slower than it is. Takes as long as the stretch it plays.
+import { openFilm } from './lib/open.mjs'; import { args } from './lib/project.mjs';
+const a = args(['tall']), [w, h] = (a.size || (a.tall ? '540x960' : '1280x720')).split('x').map(Number), f = await openFilm({ tall: !!a.tall, size: { width: w, height: h }, args: ['--enable-experimental-web-platform-features'] }), p = f.page;
+try {
+  const D = await p.eval(() => FILM.duration), [from, to] = a._[0] ? a._[0].split('-').map(Number) : [0, D]; await p.eval(() => FILM.track()); await p.click('#start'); await p.until(() => FILM.sound.on);
+  await p.eval(from => {
+    const ac = FILM.sound.ac; window.R = { fr: [], load: [], long: [] }; if (ac.renderCapacity) { ac.renderCapacity.addEventListener('update', e => R.load.push([FILM.time, e.averageLoad, e.peakLoad, e.underrunRatio])); ac.renderCapacity.start({ updateInterval: 1 }); }
+    new PerformanceObserver(l => l.getEntries().forEach(e => R.long.push([FILM.time, e.duration]))).observe({ entryTypes: ['longtask'] }); FILM.seek(from); let last = 0; const go = t => { if (last && FILM.sound.on) R.fr.push([FILM.time, t - last, FILM.time - FILM.sound.time(), FILM.sound.voices]); last = t; requestAnimationFrame(go); }; requestAnimationFrame(go);
+  }, from);
+  await p.until(z => FILM.time >= z || !FILM.sound.on, { timeout: (to - from) * 1000 + 30000, every: 200, args: [Math.min(to, D - .02)] });
+  const o = await p.eval(() => {
+    const q = v => [...v].sort((a, b) => a - b), at = (v, u) => v[Math.min(v.length - 1, v.length * u | 0)], fr = R.fr.slice(20), d = q(fr.map(f => f[1])), s = q(fr.map(f => Math.abs(f[2]) * 1000)), per = {}; for (const f of fr) (per[Math.floor(f[0] / 5) * 5] ||= []).push(f[1]);
+    return { n: fr.length, median: at(d, .5), p95: at(d, .95), worst: at(d, 1), slow: fr.filter(f => f[1] > 40).map(f => [f[0], f[1]]), sync: at(s, .99), voices: Math.max(...fr.map(f => f[3])), res: FILM.resolution, lost: FILM.lost, long: R.long.length, under: R.load.filter(l => l[3] > 0).length, load: R.load.length ? Math.max(...R.load.map(l => l[2])) : null, fps: Object.entries(per).map(([k, v]) => [+k, 1000 * v.length / v.reduce((a, b) => a + b)]) };
+  });
+  const low = o.fps.reduce((m, x) => x[1] < m[1] ? x : m); console.log(`${o.n} frames, usually ${o.median.toFixed(1)} ms apart, 95% within ${o.p95.toFixed(1)} ms, longest ${o.worst.toFixed(0)} ms, ${o.slow.length} longer than 40 ms${o.slow.length ? ': ' + o.slow.sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t, d]) => `${d.toFixed(0)} ms at ${t.toFixed(2)} s`).join(', ') : ''}\nframes per second in each 5 s: ${o.fps.map(([k, v]) => `${k}:${v.toFixed(0)}`).join(' ')}\nlowest ${low[1].toFixed(0)} from ${low[0]} s, drawn at ${o.res.join('x')} at the end, up to ${o.voices} sounds at once\npicture and sound at most ${o.sync.toFixed(1)} ms apart (99% of frames)${o.load === null ? '' : `, sound thread at ${(o.load * 100).toFixed(0)}% at most, ${o.under} dropouts`}`);
+  if (p.errors.length) console.log('page errors:\n' + p.errors.slice(0, 5).join('\n')); if (o.lost) console.log(`the graphics card was lost ${o.lost} times: the picture froze each time (see safe() in src/engine/10_core.js)`); const good = low[1] > 40 && o.sync < 45 && !o.under && !o.lost && !p.errors.length; console.log(good ? 'passed' : 'LOOK AT THIS: a stretch below 40 fps, sound apart, dropouts or a lost graphics card'); process.exitCode = good ? 0 : 1;
+} finally { await f.close(); }

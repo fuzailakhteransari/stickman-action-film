@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: makes-the-last-limit
+expected_outcome: |
+  A folder last-limit made with scripts/new-film.mjs that holds the complete project, a page out/the-last-limit.html that plays the
+  90 second film with sound, and a finished 1080 x 1920 video of 90 seconds with sound. The answer says where both files are, names the
+  credit for the choir, mentions flashing lights and does not claim that somebody watched or listened to the film.

@@ -1,0 +1,16 @@
+# made by the build
+film/out/
+node_modules/
+*.log
+__pycache__/
+
+# test runs of the skill
+*-workspace/
+
+# system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# results of the test cases
+evals/results/
